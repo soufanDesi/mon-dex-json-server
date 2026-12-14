@@ -16,7 +16,7 @@ export async function request(method, route, body) {
     }
 }
 
-export async function getCreatures(type = "All", q = "") {
+export async function getCreatures(type = "All", q = "", sort = "number") {
 
     let route = "/creatures";
     const params = [];
@@ -29,6 +29,16 @@ export async function getCreatures(type = "All", q = "") {
         params.push("q=" + encodeURIComponent(q));
     }
 
+    if (sort === "asc") {
+        params.push("_sort=name");
+        params.push("_order=asc");
+    } else if (sort === "desc") {
+        params.push("_sort=name");
+        params.push("_order=desc");
+    } else {
+        params.push("_sort=id");
+        params.push("_order=asc");
+    }
     if (params.length > 0) {
         route = route + "?" + params.join("&");
     }
@@ -39,6 +49,6 @@ export async function getCreatures(type = "All", q = "") {
 }
 
 export async function getCreature(id) {
-    const pokemon = await request ("GET", "/creatures/" + id);
+    const pokemon = await request("GET", "/creatures/" + id);
     return pokemon;
 }

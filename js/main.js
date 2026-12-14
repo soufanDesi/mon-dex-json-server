@@ -29,8 +29,8 @@ async function star() {
         nouveaux.length = 0;
         nouveaux.push(...creatures);
 
-        filtrerPokemon();
         getTypes();
+        await filtrerPokemon();
 
     } catch (error) {
         afficherErreurListe();
@@ -39,12 +39,12 @@ async function star() {
 
 
 
-
 const filters = document.querySelector("#filters");
 let typeActif = getType();
 
 async function filtrerPokemon() {
     const recherche = searchInput.value.trim();
+    const sort = sortSelect.value;
 
     afficherChargement();
 
@@ -52,7 +52,7 @@ async function filtrerPokemon() {
         let creatures;
 
         if (typeActif === "Favoris") {
-            creatures = await getCreatures("All", recherche);
+            creatures = await getCreatures("All", recherche, sort);
 
             const favoris = getFavoris();
 
@@ -61,7 +61,7 @@ async function filtrerPokemon() {
             });
 
         } else {
-            creatures = await getCreatures(typeActif, recherche);
+            creatures = await getCreatures(typeActif, recherche, sort);
         }
 
         if (creatures.length === 0) {
@@ -91,7 +91,7 @@ filters.addEventListener("click", function (event) {
 const searchInput = document.querySelector("#search");
 const searchBtn = document.querySelector("#search-btn");
 const clearSearch = document.querySelector("#clear-search");
-
+const sortSelect = document.querySelector("#sort");
 
 searchBtn.addEventListener("click", async function () {
     searchBtn.disabled = true;
@@ -109,7 +109,9 @@ clearSearch.addEventListener("click", function () {
 
     filtrerPokemon();
 })
-
+sortSelect.addEventListener("change", function () {
+    filtrerPokemon();
+})
 const grid = document.querySelector("#grid");
 
 // detail
